@@ -13,6 +13,8 @@ export const christmas = {
   capacity: null as number | null, // shown only when set
   /** The event moves to past events from this moment (India time). */
   endsAt: "2026-12-24T00:00:00+05:30",
+  /** Web3Forms key for the "Christmas à la Carte" form. It is public by design. */
+  web3formsKey: "c76efe6b-5bc6-47af-9873-d9873e9e4b4e",
   /** Set to false to close the registration form. */
   registrationsOpen: true,
   /** Paste the BookMyShow link here once the event is listed. */
