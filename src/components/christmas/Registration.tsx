@@ -37,7 +37,7 @@ export function Registration() {
     <div className="flex flex-col items-center gap-3">
       {status === "success" ? (
         <p role="status" className="max-w-sm rounded-2xl bg-white p-6 font-semibold text-[#234436]">
-          Got it. We&apos;ll call you to confirm your spot. Your booking is not confirmed until then.
+          Yay, you&apos;re on the list! We&apos;ll call you soon to confirm your spot. Get ready for some festive fun.
         </p>
       ) : formReady && open ? (
         <form onSubmit={submit} className="w-full max-w-sm rounded-2xl bg-white/70 p-5 text-left">
