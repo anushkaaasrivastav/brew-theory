@@ -14,7 +14,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { AmbientLight } from "@/components/AmbientLight";
 
-const siteUrl = "https://thebrewtheory.in";
+const siteUrl = "https://brew-theory-vert.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
