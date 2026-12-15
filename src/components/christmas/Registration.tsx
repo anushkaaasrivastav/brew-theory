@@ -5,8 +5,6 @@ import { redButton } from "./ExploreButton";
 import { useIsPast } from "./useIsPast";
 import { christmas } from "@/lib/christmas";
 
-const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-
 const input =
   "w-full rounded-xl border border-[#234436]/25 bg-white px-4 py-3 text-base text-brown focus:border-[#A51D2D]";
 
@@ -17,13 +15,13 @@ export function Registration() {
 
   if (past) return <p className="font-display text-xl text-[#234436]">This event has ended. Thank you for joining us.</p>;
 
-  const formReady = christmas.registrationsOpen && Boolean(accessKey);
+  const formReady = christmas.registrationsOpen && Boolean(christmas.web3formsKey);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("loading");
     const data = new FormData(e.currentTarget);
-    data.append("access_key", accessKey ?? "");
+    data.append("access_key", christmas.web3formsKey);
     data.append("subject", `New registration: ${christmas.name}`);
     data.append("from_name", "The Brew Theory Website");
     try {
