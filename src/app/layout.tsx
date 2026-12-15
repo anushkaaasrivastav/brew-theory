@@ -18,6 +18,7 @@ const siteUrl = "https://brew-theory-vert.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: { google: "1hFT0cUBzGssCgDmxhXXUPh11gtt11LPEMtUvRHzkBk" },
   title: {
     default: "The Brew Theory: Brewing Experiences. Building Communities.",
     template: "%s | The Brew Theory",
