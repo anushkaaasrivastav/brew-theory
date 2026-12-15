@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { HomeFeature } from "@/components/christmas/HomeFeature";
+import { ChristmasPastSection } from "@/components/christmas/EventCardChristmas";
 import { EventsHero } from "@/components/events/EventsHero";
 import { CaseRecap } from "@/components/events/CaseRecap";
 import { WinningTeamSection } from "@/components/events/WinningTeamSection";
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
 export default function EventsPage() {
   return (
     <>
+      <HomeFeature />
       <EventsHero />
       <CaseRecap />
       <WinningTeamSection />
@@ -32,6 +35,7 @@ export default function EventsPage() {
       <EventClosedNotice />
       <BrewRoomFeature />
       <MoreExperiences />
+      <ChristmasPastSection />
       <ClosingBanner />
     </>
   );

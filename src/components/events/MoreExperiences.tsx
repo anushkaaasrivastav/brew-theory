@@ -1,3 +1,6 @@
+"use client";
+
+import { useIsPast } from "@/components/christmas/useIsPast";
 import { Reveal, SecondaryButton } from "@/components/ui";
 
 /**
@@ -6,6 +9,9 @@ import { Reveal, SecondaryButton } from "@/components/ui";
  * announced, so this says exactly that and points to where news will land.
  */
 export function MoreExperiences() {
+  // Christmas à la Carte is the announced event until it is over.
+  if (!useIsPast()) return null;
+
   return (
     <section id="more-experiences" className="scroll-mt-20 mx-auto max-w-7xl px-5 pb-20 md:px-8 md:pb-24">
       <Reveal className="mx-auto max-w-xl rounded-3xl border border-beige-soft/50 bg-cream-deep/60 p-10 text-center">
