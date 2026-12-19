@@ -16,6 +16,7 @@ export function ChristmasEventCard() {
       </div>
       <h3 className="mt-4 font-display text-xl text-[#A51D2D]">{christmas.name}</h3>
       <p className="mt-3 text-sm leading-relaxed text-brown-soft">{christmas.shortDescription}</p>
+      <p className="mt-3 font-display text-lg font-semibold text-[#234436]">{christmas.price}</p>
       <div className="mt-auto flex flex-col gap-3 pt-5">
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold uppercase tracking-wide text-[#234436]">
           <span className="flex items-center gap-1.5"><MapPin size={13} /> {christmas.venue}</span>
