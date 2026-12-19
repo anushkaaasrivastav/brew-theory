@@ -50,7 +50,7 @@ export function Registration() {
           </label>
           <label className="block text-sm font-medium text-brown">
             Number of people in your group
-            <input name="number_of_people" type="number" min={1} max={christmas.groupSizeLimit ?? undefined} step={1} required inputMode="numeric" className={`${input} mt-1.5 mb-4`} />
+            <input name="number_of_people" type="number" min={christmas.groupSizeMin} max={christmas.groupSizeLimit} step={1} required inputMode="numeric" className={`${input} mt-1.5 mb-4`} />
           </label>
           <label className="block text-sm font-medium text-brown">
             Phone number
@@ -58,7 +58,7 @@ export function Registration() {
           </label>
           {/* spam trap: people never see or tick this */}
           <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
-          <p className="mt-3 text-xs text-brown-soft">Group-size limit and event timings will be confirmed before payment. We use your number only to contact you about this event.</p>
+          <p className="mt-3 text-xs text-brown-soft">One pass covers 2–5 people. Event timings will be confirmed before payment. We use your number only to contact you about this event.</p>
           {status === "error" && (
             <p role="alert" className="mt-3 text-sm text-[#A51D2D]">
               That did not go through. Please try again, or email thebrewtheory.co@gmail.com.
