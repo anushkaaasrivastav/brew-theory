@@ -17,7 +17,7 @@ import { ClosingBanner } from "@/components/events/ClosingBanner";
 export const metadata: Metadata = {
   title: "Events",
   description:
-    "The Receipt Never Lies: Brew Theory's first immersive murder mystery experience, hosted at Vij House Café, Lucknow. See how it went, the winning team, and the gallery from a sold-out afternoon. Plus The Brew Room, our newest digital experience.",
+    "Christmas à la Carte: 23 December at Melting Point, Lucknow, with group passes at ₹399. Explore previous Brew Theory events and The Brew Room.",
 };
 
 export default function EventsPage() {

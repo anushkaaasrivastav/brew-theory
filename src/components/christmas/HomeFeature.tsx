@@ -27,6 +27,7 @@ export function HomeFeature() {
             <span className="flex items-center gap-1.5"><Calendar size={15} /> {christmas.date}</span>
             <span className="flex items-center gap-1.5"><MapPin size={15} /> {christmas.venue}</span>
           </div>
+          <p className="mt-4 font-display text-xl font-semibold text-[#A51D2D]">{christmas.price}</p>
           <div className="mt-7">
             <ExploreButton />
           </div>

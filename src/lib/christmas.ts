@@ -8,8 +8,11 @@ export const christmas = {
   venue: "Melting Point, Lucknow",
   duration: "Approximately 60 to 90 minutes",
   format: "Self-guided, drop-in experience",
-  timings: "To be announced",
-  price: "To be announced",
+  timings: "Timings to be announced",
+  price: "₹399 per group (2–5 people)",
+  groupPrice: 399,
+  groupSizeMin: 2,
+  groupSizeLimit: 5,
   capacity: null as number | null, // shown only when set
   /** The event moves to past events from this moment (India time). */
   endsAt: "2026-12-24T00:00:00+05:30",
@@ -29,7 +32,7 @@ export const christmas = {
 export const christmasAbout = [
   "Christmas à la Carte is a curated, self-guided Christmas experience by The Brew Theory that brings together creativity, games, mystery and festive activities in a cosy café setting.",
   "Instead of following a fixed workshop or a traditional hosted event, participants receive a specially curated Christmas activity box filled with surprises, creative prompts, challenges and little keepsakes.",
-  "Come with your friends, bring a date or enjoy your own company. Pick your activities, order something delicious and experience Christmas at your own pace.",
+  "Come with your friends or bring a date. Pick your activities, order something delicious and experience Christmas at your own pace.",
   "No awkward introductions. No forced interactions. Just good company, good food and a little Christmas chaos.",
 ];
 
@@ -54,6 +57,5 @@ export const christmasSteps = [
 export const christmasAudience = [
   "Friend groups looking for Christmas plans.",
   "Couples looking for a creative café date.",
-  "Solo visitors who enjoy art, games and cosy experiences.",
   "Anyone who wants to do something different this Christmas.",
 ];
