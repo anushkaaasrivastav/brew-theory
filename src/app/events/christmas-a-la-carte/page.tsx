@@ -22,7 +22,7 @@ export default function ChristmasPage() {
     ["Group pass", christmas.price],
     ["Duration", christmas.duration],
     ["Format", christmas.format],
-    ...(christmas.groupSizeLimit ? [["Group size", `Up to ${christmas.groupSizeLimit} people`]] : []),
+    ...(christmas.groupSizeLimit ? [["Group size", `${christmas.groupSizeMin}–${christmas.groupSizeLimit} people`]] : []),
     ["Organised by", christmas.organiser],
     ...(christmas.capacity ? [["Capacity", `${christmas.capacity} people`]] : []),
   ];
@@ -113,7 +113,7 @@ export default function ChristmasPage() {
 
       <section id="book" className="scroll-mt-20 px-5 py-16 text-center">
         <h2 className={`${heading} mx-auto max-w-2xl`}>Consider this your official excuse to make Christmas plans.</h2>
-        <p className="mt-4 font-semibold text-[#A51D2D]">23rd December. Melting Point. ₹399 per group.</p>
+        <p className="mt-4 font-semibold text-[#A51D2D]">23rd December. Melting Point. {christmas.price}.</p>
         <div className="mt-8">
           <Registration />
         </div>
