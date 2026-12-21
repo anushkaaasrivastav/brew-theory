@@ -58,7 +58,7 @@ export function Registration() {
           </label>
           {/* spam trap: people never see or tick this */}
           <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
-          <p className="mt-3 text-xs text-brown-soft">One pass covers 2–5 people. Event timings will be confirmed before payment. We use your number only to contact you about this event.</p>
+          <p className="mt-3 text-xs text-brown-soft">One pass covers 2–5 people. The event starts at 5:00 PM. We use your number only to contact you about this event.</p>
           {status === "error" && (
             <p role="alert" className="mt-3 text-sm text-[#A51D2D]">
               That did not go through. Please try again, or email thebrewtheory.co@gmail.com.
