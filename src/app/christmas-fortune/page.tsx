@@ -86,14 +86,17 @@ export default function FortunePage() {
       const c = canvas.getContext("2d");
       if (!c) { reject(new Error("Canvas unavailable")); return; }
       c.fillStyle = "#f8efdc"; c.fillRect(0, 0, 1080, 1350);
-      c.strokeStyle = "#76283a"; c.lineWidth = 4; c.strokeRect(45,45,990,1260);
-      c.strokeStyle = "#355342"; c.lineWidth = 2; c.strokeRect(62,62,956,1226);
+      let seed = 2027;
+      for(let i=0;i<18000;i++){seed=(seed*16807)%2147483647;const x=seed%1080;seed=(seed*16807)%2147483647;c.fillStyle=i%2?"#80613a0b":"#ffffff35";c.fillRect(x,seed%1350,2,2);}
+      c.strokeStyle="#a48a60";c.lineWidth=2;
+      for(const y of [95,1255]){c.beginPath();c.moveTo(115,y);c.lineTo(965,y);c.stroke();}
+      for(const side of [-1,1]){c.save();c.translate(540,940);c.scale(side,1);c.strokeStyle="#355342";c.lineWidth=3;c.beginPath();c.moveTo(0,30);c.quadraticCurveTo(90,-35,190,10);c.stroke();for(let i=0;i<7;i++){const x=25+i*23;const y=-12+Math.pow(i-3,2)*2;c.beginPath();c.moveTo(x,y);c.lineTo(x-10,y-24);c.moveTo(x,y);c.lineTo(x+19,y-15);c.stroke();}c.restore();}
       c.textAlign = "center";
       c.fillStyle = "#355342"; c.font = "32px Georgia"; c.fillText("✦     CHRISTMAS POST     ✦",540,155);
       c.fillStyle = "#76283a"; c.font = "italic 72px Georgia"; c.fillText("A little fortune",540,300);
       c.font = "42px Georgia"; c.fillText("for 2027",540,365);
       c.fillStyle = "#355342"; c.font = "30px Georgia"; c.fillText(name.trim() ? "For " + name.trim() : "Especially for you",540,465,850);
-      c.font = "48px Georgia";
+      c.font = "italic 48px Georgia";
       const lines: string[] = []; let line = "";
       for (const word of fortune.split(" ")) {
         const next = line ? line + " " + word : word;
@@ -141,14 +144,14 @@ export default function FortunePage() {
       <div className={styles.snow} aria-hidden="true">{Array.from({length:24},(_,i)=><span key={i} style={{left:(i*37%100)+"%",animationDelay:-(i%12)+"s",animationDuration:(9+i%8)+"s"}}>·</span>)}</div>
       <div className={styles.top}><span>THE BREW THEORY · CHRISTMAS POST</span><button type="button" onClick={toggleMusic} aria-pressed={music}>{music ? "♫ Music on" : "♪ Music off"}</button></div>
       <main className={styles.inner}>
-        <div className={styles.ornament} aria-hidden="true">❦</div>
+        <svg className={styles.botanical} viewBox="0 0 180 75" fill="none" aria-hidden="true"><g stroke="#355342" strokeWidth="1.4" strokeLinecap="round"><path d="M15 60Q90 8 165 60M90 25V65"/>{Array.from({length:9},(_,i)=><path key={i} d={`M${22+i*17} ${52-Math.sin(i*Math.PI/8)*27} l-8 -15 m8 15 l12 -12`}/>)}</g><g fill="#76283a"><circle cx="85" cy="28" r="4"/><circle cx="94" cy="32" r="4"/><circle cx="89" cy="39" r="4"/></g></svg>
         <p className={styles.kicker}>A little gift for the year ahead</p>
         <h1>A Little Christmas Fortune</h1>
         <p className={styles.intro}>Somewhere between the last days of December and the first page of a new year, a little wish is waiting for you.</p>
         {!opened && <label className={styles.name}>Your first name (optional)<input value={name} onChange={e=>setName(e.target.value)} maxLength={40} placeholder="Dear…" autoComplete="given-name" /></label>}
         <div className={styles.envelopeArea}>
           <button type="button" className={styles.envelope + (opened ? " "+styles.open : "")} onClick={reveal} disabled={opened} aria-label="Open your Christmas envelope">
-            <span className={styles.letter}>A little something<br/>for 2027</span><span className={styles.fold}/><span className={styles.flap}/><span className={styles.seal}>❦</span>
+            <span className={styles.letter}>A little something<br/>for 2027</span><span className={styles.fold}/><span className={styles.postmark} aria-hidden="true">NORTH POLE<br/>DEC · 2026</span><span className={styles.flap}/><span className={styles.seal}>❦</span>
           </button>
         </div>
         {!opened && <button className={styles.primary} onClick={reveal}>Open your envelope</button>}
@@ -161,13 +164,13 @@ export default function FortunePage() {
             <small>The Brew Theory × SriArtsByShweta</small>
           </div>
           <div className={styles.actions}><button className={styles.primary} onClick={download}>Save your keepsake</button><button className={styles.secondary} onClick={share}>Share a little magic</button></div>
-          <p className={styles.hint}>One fortune, yours to keep on this browser.</p>
+          <p className={styles.hint}>Of all the little messages, this one found you.</p>
           <section className={styles.collection}>
             <p className={styles.kicker}>A creative Christmas collaboration</p>
-            <h2>The Brew Theory <span>×</span> SriArtsByShweta</h2>
-            <p>From a little fortune to a little art. Discover a collection of creative pieces to bring a touch of beauty into the everyday.</p>
+            <h2>The Art of Little Things</h2>
+            <p>The Brew Theory × SriArtsByShweta — a meeting of thoughtful details, traditional motifs and art for the everyday.</p>
             <a className={styles.primary} href={shop} target="_blank" rel="noopener noreferrer">Explore the collection ↗</a>
-            <a className={styles.follow} href={shop} target="_blank" rel="noopener noreferrer">Follow on Etsy for more</a>
+            <a className={styles.follow} href={shop} target="_blank" rel="noopener noreferrer">Follow on Etsy</a>
           </section>
         </div>}
         <p role="status" className={styles.hint}>{status}</p>
