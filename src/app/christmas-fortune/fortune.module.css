@@ -1,0 +1,39 @@
+.scene{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#fff9e9 0%,#f1e4cb 75%);color:#355342;font-family:Georgia,'Times New Roman',serif;padding:24px 16px 60px}
+.scene:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1050px;margin:auto;font:600 10px/1.5 system-ui;letter-spacing:.13em}
+.top button,.secondary{border:1px solid #76283a;color:#76283a;background:transparent;border-radius:3px;padding:10px 14px;cursor:pointer}
+.inner{position:relative;max-width:740px;margin:35px auto 0;text-align:center}
+.ornament{display:block;color:#76283a;font-size:48px;line-height:1.1}
+.kicker{display:block;text-transform:uppercase;letter-spacing:.19em;font:600 11px/1.6 system-ui;color:#76283a;margin:16px 0}
+.inner h1{font-size:clamp(44px,8vw,84px);font-weight:400;line-height:.98;color:#76283a;margin:20px auto;max-width:700px;letter-spacing:-.035em}
+.intro{max-width:460px;margin:20px auto;font-size:18px;line-height:1.6}
+.name{display:flex;flex-direction:column;gap:8px;max-width:260px;margin:25px auto 0;font-size:14px}
+.name input{border:1px solid #9b8468;background:#fff9e9;padding:12px;text-align:center;border-radius:3px;color:#355342}
+.envelopeArea{padding:65px 10px 25px;perspective:900px}
+.envelope{position:relative;display:block;width:min(100%,350px);height:205px;margin:auto;background:#7d293b;border:1px solid #5f1e2d;border-radius:5px;box-shadow:0 15px 35px #50301c33;cursor:pointer;isolation:isolate;overflow:visible}
+.envelope:disabled{cursor:default}
+.letter{position:absolute;inset:12px 14px;background:#fff5dd;color:#76283a;border:1px solid #b79d75;display:grid;place-content:center;font-size:25px;line-height:1.2;transition:transform .8s .35s ease;z-index:1}
+.fold{position:absolute;inset:0;background:#96394a;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:2;border-radius:4px}
+.flap{position:absolute;inset:0;background:#a84b58;clip-path:polygon(0 0,100% 0,50% 63%);transform-origin:top;transition:transform .7s ease;z-index:3}
+.seal{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);border:3px double #c28d65;background:#682232;color:#f5d6a0;width:53px;height:53px;display:grid;place-content:center;border-radius:50%;font-size:30px;z-index:4;transition:opacity .25s}
+.open .flap{transform:rotateX(180deg);z-index:0}.open .seal{opacity:0}.open .letter{transform:translateY(-78px)}
+.primary{display:inline-flex;align-items:center;justify-content:center;background:#76283a;color:#fff8e7;padding:14px 24px;min-height:48px;border:1px solid #76283a;border-radius:3px;font:600 14px/1.4 system-ui;text-decoration:none;cursor:pointer}
+.primary:hover{background:#58202e}.secondary:hover,.top button:hover{background:#76283a;color:#fff8e7}
+.scene :is(button,a,input):focus-visible{outline:3px solid #355342;outline-offset:4px}
+.reveal{animation:arrive .9s .45s both}
+.card{position:relative;max-width:520px;margin:15px auto 24px;padding:38px 28px;background:#fff7e5;border:4px double #76283a;outline:1px solid #355342;outline-offset:-12px;box-shadow:0 10px 35px #513b2320}
+.dedication{font-style:italic;font-size:22px;margin:28px 0 10px}
+.fortune{font-size:clamp(25px,5vw,37px);line-height:1.35;margin:20px 0 28px}
+.card small{display:block;margin:20px 0 0;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.secondary{font:600 14px system-ui;min-height:48px}
+.hint,.signoff{font-size:13px;line-height:1.5;margin:18px auto;color:#635341}
+.collection{border-top:1px solid #b79d75;margin:55px auto 0;padding:30px 10px 15px;max-width:600px}
+.collection h2{font-size:clamp(28px,5vw,46px);font-weight:400;color:#76283a;line-height:1.1;margin:18px 0}
+.collection h2 span{display:inline-block;color:#355342;font-size:.8em}
+.collection p:not(.kicker){font-size:18px;line-height:1.6;margin:18px auto 25px;max-width:440px}
+.follow{display:block;color:#355342;text-decoration:underline;text-underline-offset:4px;margin:18px auto;font-size:14px}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow span{position:absolute;top:-30px;color:#fff;font-size:30px;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh)}}@keyframes arrive{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:420px){.envelope{height:175px}.inner{margin-top:25px}.top{letter-spacing:.06em}.card{padding:30px 22px}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.scene *{animation:none!important;transition:none!important}}
