@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { fortunes } from "./fortunes";
+import { art as drawings } from "./art";
+import Teller from "./Teller";
 import styles from "./fortune.module.css";
 
 const storageKey = "tbt-christmas-fortune-2027-v1";
@@ -16,7 +18,6 @@ export default function FortunePage() {
   const [status, setStatus] = useState("");
   const audio = useRef<AudioContext | null>(null);
   const interval = useRef<ReturnType<typeof setInterval> | null>(null);
-  const card = useRef<HTMLDivElement>(null);
   const fortune = index === null ? "" : fortunes[index];
 
   useEffect(() => {
@@ -79,36 +80,31 @@ export default function FortunePage() {
     } catch { setStatus("Music is unavailable on this device."); }
   }
 
-  function makeCard(): Promise<Blob> {
-    return new Promise((resolve, reject) => {
-      const canvas = document.createElement("canvas");
-      canvas.width = 1080; canvas.height = 1350;
-      const c = canvas.getContext("2d");
-      if (!c) { reject(new Error("Canvas unavailable")); return; }
-      c.fillStyle = "#f8efdc"; c.fillRect(0, 0, 1080, 1350);
-      let seed = 2027;
-      for(let i=0;i<18000;i++){seed=(seed*16807)%2147483647;const x=seed%1080;seed=(seed*16807)%2147483647;c.fillStyle=i%2?"#80613a0b":"#ffffff35";c.fillRect(x,seed%1350,2,2);}
-      c.strokeStyle="#a48a60";c.lineWidth=2;
-      for(const y of [95,1255]){c.beginPath();c.moveTo(115,y);c.lineTo(965,y);c.stroke();}
-      for(const side of [-1,1]){c.save();c.translate(540,940);c.scale(side,1);c.strokeStyle="#355342";c.lineWidth=3;c.beginPath();c.moveTo(0,30);c.quadraticCurveTo(90,-35,190,10);c.stroke();for(let i=0;i<7;i++){const x=25+i*23;const y=-12+Math.pow(i-3,2)*2;c.beginPath();c.moveTo(x,y);c.lineTo(x-10,y-24);c.moveTo(x,y);c.lineTo(x+19,y-15);c.stroke();}c.restore();}
-      c.textAlign = "center";
-      c.fillStyle = "#355342"; c.font = "32px Georgia"; c.fillText("✦     CHRISTMAS POST     ✦",540,155);
-      c.fillStyle = "#76283a"; c.font = "italic 72px Georgia"; c.fillText("A little fortune",540,300);
-      c.font = "42px Georgia"; c.fillText("for 2027",540,365);
-      c.fillStyle = "#355342"; c.font = "30px Georgia"; c.fillText(name.trim() ? "For " + name.trim() : "Especially for you",540,465,850);
-      c.font = "italic 48px Georgia";
-      const lines: string[] = []; let line = "";
-      for (const word of fortune.split(" ")) {
-        const next = line ? line + " " + word : word;
-        if (c.measureText(next).width > 820 && line) { lines.push(line); line = word; } else line = next;
-      }
-      if (line) lines.push(line);
-      lines.forEach((l,i) => c.fillText(l,540,690 - (lines.length-1)*31 + i*62));
-      c.fillStyle = "#76283a"; c.font = "34px Georgia"; c.fillText("✧",540,1010);
-      c.font = "28px Georgia"; c.fillText("The Brew Theory × SriArtsByShweta",540,1130,900);
-      c.font = "24px Georgia"; c.fillText("A little Christmas gift, December 2026",540,1190);
-      canvas.toBlob(b => b ? resolve(b) : reject(new Error("Image unavailable")), "image/png");
-    });
+  async function makeCard(): Promise<Blob> {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080; canvas.height = 1920;
+    const c = canvas.getContext("2d");
+    if (!c) throw new Error("Canvas unavailable");
+    const font = (px: number) => `700 ${px}px ui-rounded, "Chalkboard SE", "Comic Sans MS", "Trebuchet MS", sans-serif`;
+    c.fillStyle = "#bfe6d3"; c.fillRect(0,0,1080,1920);
+    c.fillStyle = "#ffffff99";
+    for (let y=20;y<1920;y+=70) for (let x=(y%140?55:20);x<1080;x+=70) { c.beginPath(); c.arc(x,y,9,0,7); c.fill(); }
+    for (const top of [0,1870]) { c.save(); c.beginPath(); c.rect(0,top,1080,50); c.clip(); for (let x=-60;x<1140;x+=60) { c.fillStyle = (x/60)%2 ? "#fff3d6" : "#c8243a"; c.beginPath(); c.moveTo(x,top); c.lineTo(x+60,top); c.lineTo(x+110,top+50); c.lineTo(x+50,top+50); c.fill(); } c.restore(); }
+    c.shadowColor = "#174d3955"; c.shadowBlur = 40; c.shadowOffsetY = 18; c.fillStyle = "#fff8ea"; c.fillRect(90,430,900,1030); c.shadowColor = "transparent";
+    c.fillStyle = "#7a183012"; c.fillRect(90,773,900,5); c.fillRect(90,1116,900,5);
+    c.textAlign = "center"; c.fillStyle = "#7a1830"; c.font = font(76); c.fillText("My Christmas",540,220); c.fillText("fortune for 2027",540,315);
+    c.font = font(42); c.fillText(name.trim() ? "Dear "+name.trim()+"," : "Dear you,",540,560,780);
+    c.font = font(66);
+    const lines: string[] = []; let line = "";
+    for (const word of fortune.split(" ")) { const next = line ? line+" "+word : word; if (c.measureText(next).width > 760 && line) { lines.push(line); line = word; } else line = next; }
+    lines.push(line);
+    lines.forEach((l,i) => c.fillText(l,540,930-(lines.length-1)*45+i*90,780));
+    await Promise.all(Object.values(drawings).map((body,i) => new Promise<void>((ok,no) => {
+      const img = new Image(); img.onload = () => { c.drawImage(img,95+i*230,1500,200,220); ok(); }; img.onerror = () => no(new Error("Art unavailable"));
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="220" viewBox="-50 -58 100 110">${body}</svg>`);
+    })));
+    c.font = font(34); c.fillText("The Brew Theory × SriArtsByShweta",540,1800,900);
+    return new Promise((ok,no) => canvas.toBlob(b => b ? ok(b) : no(new Error("Image unavailable")),"image/png"));
   }
 
   async function download() {
@@ -139,42 +135,31 @@ export default function FortunePage() {
     }
   }
 
+  const art = [["durga","Goddess Durga mural","4561180833/handmade-goddess-durga-wall-mural-o"],["clock","Tribal art wall clock","4567847304/trible-heritage-wall-clock-framed-warli"],["mirror","Tribal heritage mirror","4565879777/tribal-heritage-mirror-rustic"]];
+
   return (
     <div className={styles.scene}>
-      <div className={styles.snow} aria-hidden="true">{Array.from({length:24},(_,i)=><span key={i} style={{left:(i*37%100)+"%",animationDelay:-(i%12)+"s",animationDuration:(9+i%8)+"s"}}>·</span>)}</div>
-      <div className={styles.top}><span>THE BREW THEORY · CHRISTMAS POST</span><button type="button" onClick={toggleMusic} aria-pressed={music}>{music ? "♫ Music on" : "♪ Music off"}</button></div>
+      <header className={styles.top}><h1>Christmas fortune teller</h1><button onClick={toggleMusic} aria-pressed={music}>{music ? "♫ Music on" : "♪ Music off"}</button></header>
       <main className={styles.inner}>
-        <svg className={styles.botanical} viewBox="0 0 180 75" fill="none" aria-hidden="true"><g stroke="#355342" strokeWidth="1.4" strokeLinecap="round"><path d="M15 60Q90 8 165 60M90 25V65"/>{Array.from({length:9},(_,i)=><path key={i} d={`M${22+i*17} ${52-Math.sin(i*Math.PI/8)*27} l-8 -15 m8 15 l12 -12`}/>)}</g><g fill="#76283a"><circle cx="85" cy="28" r="4"/><circle cx="94" cy="32" r="4"/><circle cx="89" cy="39" r="4"/></g></svg>
-        <p className={styles.kicker}>A little gift for the year ahead</p>
-        <h1>A Little Christmas Fortune</h1>
-        <p className={styles.intro}>Somewhere between the last days of December and the first page of a new year, a little wish is waiting for you.</p>
-        {!opened && <label className={styles.name}>Your first name (optional)<input value={name} onChange={e=>setName(e.target.value)} maxLength={40} placeholder="Dear…" autoComplete="given-name" /></label>}
-        <div className={styles.envelopeArea}>
-          <button type="button" className={styles.envelope + (opened ? " "+styles.open : "")} onClick={reveal} disabled={opened} aria-label="Open your Christmas envelope">
-            <span className={styles.letter}>A little something<br/>for 2027</span><span className={styles.fold}/><span className={styles.postmark} aria-hidden="true">NORTH POLE<br/>DEC · 2026</span><span className={styles.flap}/><span className={styles.seal}>❦</span>
-          </button>
-        </div>
-        {!opened && <button className={styles.primary} onClick={reveal}>Open your envelope</button>}
-        {opened && <div className={styles.reveal}>
-          <div ref={card} className={styles.card} aria-live="polite">
-            <span className={styles.kicker}>✦ Christmas fortune · 2027 ✦</span>
-            <p className={styles.dedication}>{name.trim() ? "Dear "+name.trim()+"," : "Dear you,"}</p>
+        {!opened ? <>
+          <input className={styles.name} aria-label="Your first name (optional)" placeholder="Your first name (optional)" value={name} maxLength={40} onChange={e=>setName(e.target.value)} />
+          <Teller onDone={reveal} />
+        </> : <>
+          <div className={styles.paper} aria-live="polite">
+            <p>{name.trim() ? "Dear "+name.trim()+"," : "Dear you,"}</p>
             <p className={styles.fortune}>{fortune}</p>
-            <span className={styles.ornament} aria-hidden="true">❦</span>
-            <small>The Brew Theory × SriArtsByShweta</small>
+            <small>Your Christmas fortune for 2027</small>
           </div>
-          <div className={styles.actions}><button className={styles.primary} onClick={download}>Save your keepsake</button><button className={styles.secondary} onClick={share}>Share a little magic</button></div>
-          <p className={styles.hint}>Of all the little messages, this one found you.</p>
-          <section className={styles.collection}>
-            <p className={styles.kicker}>A creative Christmas collaboration</p>
-            <h2>The Art of Little Things</h2>
-            <p>The Brew Theory × SriArtsByShweta — a meeting of thoughtful details, traditional motifs and art for the everyday.</p>
-            <a className={styles.primary} href={shop} target="_blank" rel="noopener noreferrer">Explore the collection ↗</a>
+          <div className={styles.actions}><button onClick={download}>Save my fortune</button><button onClick={share}>Share my fortune</button></div>
+          <section className={styles.book}>
+            <h2>The Brew Theory × SriArtsByShweta</h2>
+            <a className={styles.feature} href="https://www.etsy.com/listing/4644023545/holiday-activity-magazine-printable-pdf" target="_blank" rel="noopener noreferrer"><b>The Merry Little Paper</b><span>A printable Christmas activity magazine for offline fun</span></a>
+            <div className={styles.gallery}>{art.map(([img,label,path])=><a key={img} href={"https://www.etsy.com/listing/"+path} target="_blank" rel="noopener noreferrer"><img src={`/sriarts/${img}.webp`} alt={label} loading="lazy"/><span>{label}</span></a>)}</div>
+            <a className={styles.cta} href={shop} target="_blank" rel="noopener noreferrer">Explore the Collection</a>
             <a className={styles.follow} href={shop} target="_blank" rel="noopener noreferrer">Follow on Etsy</a>
           </section>
-        </div>}
-        <p role="status" className={styles.hint}>{status}</p>
-        <p className={styles.signoff}>With warmth, always. · December 2026</p>
+        </>}
+        <p role="status">{status}</p>
       </main>
     </div>
   );
