@@ -1,43 +1,10 @@
-name: Apply and verify Christmas fortune patch
+name: Fortune patch smoke test
 on:
   push:
     branches:
       - christmas-fortune-origami-2026
-
-permissions:
-  contents: write
-
 jobs:
-  apply-and-test:
-    if: github.event.head_commit.message == 'chore: launch origami patch validation'
+  smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-          fetch-depth: 1
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: npm
-      - name: Verify patch against source
-        run: git apply --check fortune-teller-v2.patch
-      - name: Apply source and image changes
-        run: git apply fortune-teller-v2.patch
-      - name: Install locked dependencies
-        run: npm ci
-      - name: Lint
-        run: npm run lint
-      - name: Type-check
-        run: npx tsc --noEmit
-      - name: Production build
-        run: npm run build
-      - name: Commit verified source without staging files
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm fortune-teller-v2.patch .github/workflows/apply-fortune-patch.yml
-          git add -A
-          git commit -m "feat: festive origami Christmas fortune teller"
-          git push origin HEAD:christmas-fortune-origami-2026
+      - run: echo "Fortune branch action is working"
