@@ -36,7 +36,7 @@ export default function ChristmasPage() {
           <p className="mt-4 font-display text-xl text-[#234436] md:text-2xl">{christmas.tagline}</p>
           <p className="mt-4 text-base leading-relaxed text-brown-soft md:text-lg">{christmas.shortDescription}</p>
           <a href="#book" className="mt-6 inline-block font-semibold text-[#A51D2D] underline">
-            {christmas.date} at {christmas.venue}
+            {christmas.date} · {christmas.timings} · {christmas.venue}
           </a>
         </div>
         <div className="mx-auto w-full max-w-md">
