@@ -24,7 +24,7 @@ export function HomeFeature() {
           <p className="mt-3 font-display text-lg text-[#234436]">{christmas.tagline}</p>
           <p className="mt-4 text-base leading-relaxed text-brown-soft">{christmas.shortDescription}</p>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[#234436]">
-            <span className="flex items-center gap-1.5"><Calendar size={15} /> {christmas.date}</span>
+            <span className="flex items-center gap-1.5"><Calendar size={15} /> {christmas.date} · {christmas.timings}</span>
             <span className="flex items-center gap-1.5"><MapPin size={15} /> {christmas.venue}</span>
           </div>
           <p className="mt-4 font-display text-xl font-semibold text-[#A51D2D]">{christmas.price}</p>
