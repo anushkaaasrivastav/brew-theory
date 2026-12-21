@@ -77,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <meta name="p:domain_verify" content="204f67cf38d4d7f7b088563c14a5f95f" />
         {/* Meta Pixel Code */}
         <script dangerouslySetInnerHTML={{ __html: metaPixelScript }} />
         <noscript dangerouslySetInnerHTML={{ __html: metaPixelNoscript }} />
