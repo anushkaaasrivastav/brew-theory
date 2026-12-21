@@ -7,12 +7,7 @@ import "@fontsource/inter/700.css";
 import "@fontsource/inter/800.css";
 import "@fontsource/inter/900.css";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { ScrollProgress } from "@/components/ScrollProgress";
-import { ScrollToTop } from "@/components/ScrollToTop";
-import { SmoothScroll } from "@/components/SmoothScroll";
-import { AmbientLight } from "@/components/AmbientLight";
+import { SiteChrome } from "@/components/SiteChrome";
 
 const siteUrl = "https://brew-theory-vert.vercel.app";
 
@@ -85,13 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="antialiased">
         <MotionConfig reducedMotion="user">
-          <AmbientLight />
-          <SmoothScroll />
-          <ScrollProgress />
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-          <ScrollToTop />
+          <SiteChrome>{children}</SiteChrome>
         </MotionConfig>
       </body>
     </html>
