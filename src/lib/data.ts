@@ -289,3 +289,44 @@ export const brewRoom = {
     motto: "Make something. Leave something. Find something someone else left behind.",
   },
 };
+
+/**
+ * A Little Something: the post-Diwali experience hosted at Crazy Coffee.
+ * Concluded and housefull, so it never carries ticket or registration wording.
+ */
+export const littleSomething = {
+  title: "A Little Something",
+  eyebrow: "Post-Diwali Experience",
+  category: "Festive DIY Experience",
+  date: "12 November 2026",
+  venue: "Crazy Coffee, Lucknow",
+  statusBadge: "House Full • Completed",
+  tagline: "Some afternoons are made of little things.",
+  description: [
+    "A Little Something was our post-Diwali experience at Crazy Coffee: a slower, softer kind of afternoon built around creativity, festive DIY and small surprises waiting inside sealed envelopes.",
+    "Designed to break away from the usual café outing, it was all about putting the phone down (mostly), picking up a paintbrush, and making memories over coffee.",
+  ],
+  thankYouNote:
+    "Thank you to everyone who came, painted, played and left a note behind. Every seat was taken, and the afternoon felt exactly the way we hoped it would: warm, a little messy and full of small moments worth keeping.",
+  highlights: [
+    { icon: "mail" as const, title: "Envelopes of surprises", description: "Sealed kraft envelopes with little somethings tucked inside, opened one at a time." },
+    { icon: "palette" as const, title: "Festive DIY", description: "Diyas painted by hand, one brushstroke and one watercolour smudge at a time." },
+    { icon: "puzzle" as const, title: "Puzzles and play", description: "An activity sheet of mazes and word searches, plus rounds of UNO between sips." },
+    { icon: "notes" as const, title: "A wall of notes", description: "Handwritten thoughts clipped up in the glow of diyas, left for others to find." },
+  ],
+  gallery: [
+    { src: "/images/little-something/envelopes.jpg", alt: "Sealed kraft envelopes with Brew Theory stickers and the A Little Something activity sheet on a café table" },
+    { src: "/images/little-something/diya-table.jpg", alt: "Painted diyas, watercolours and UNO cards spread across a round wooden table" },
+    { src: "/images/little-something/moments.jpg", alt: "A phone capturing freshly painted diyas beside an opened envelope" },
+    { src: "/images/little-something/wall-of-notes.jpg", alt: "A guest photographing a wall of handwritten notes lit by small diyas" },
+    { src: "/images/little-something/sips.jpg", alt: "Iced drinks and a sealed Brew Theory envelope on the table at Crazy Coffee" },
+    { src: "/images/little-something/plate.jpg", alt: "A terracotta plate on the wall carrying a line from Anand" },
+    { src: "/images/little-something/mural.jpg", alt: "The line-art mural at Crazy Coffee with a Let's Drink sign" },
+    { src: "/images/little-something/placemats.jpg", alt: "Crazy Coffee doodle placemats on a wooden table" },
+  ],
+  testimonials: [
+    { name: "Navya", quote: "Such a cute concept! Loved how thoughtfully everything was put together." },
+    { name: "Amitesh", quote: "Something different from the usual café outings. Had a genuinely good time." },
+    { name: "Avyan", quote: "Went in not knowing what to expect but ended up having a lot of fun. Would definitely come again." },
+  ],
+};
