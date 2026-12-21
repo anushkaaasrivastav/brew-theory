@@ -34,6 +34,44 @@ export function UpcomingEvents() {
   );
 }
 
+const homeTestimonials = [
+  {
+    "name": "Vartika Agnihotri",
+    "quote": "Every clue felt intentional, every suspect had us second-guessing ourselves, and the final reveal was incredible.",
+    "event": "The Receipt Never Lies"
+  },
+  {
+    "name": "Atharv",
+    "quote": "The production quality genuinely surprised me.",
+    "event": "The Receipt Never Lies"
+  },
+  {
+    "name": "Shweta",
+    "quote": "The attention to detail was amazing.",
+    "event": "The Receipt Never Lies"
+  },
+  {
+    "name": "Advik",
+    "quote": "Amazing storytelling, clever puzzles, and an ending that genuinely surprised us.",
+    "event": "The Receipt Never Lies"
+  },
+  {
+    "name": "Navya",
+    "quote": "Such a cute concept! Loved how thoughtfully everything was put together.",
+    "event": "A Little Something"
+  },
+  {
+    "name": "Amitesh",
+    "quote": "Something different from the usual café outings. Had a genuinely good time.",
+    "event": "A Little Something"
+  },
+  {
+    "name": "Avyan",
+    "quote": "Went in not knowing what to expect but ended up having a lot of fun. Would definitely come again.",
+    "event": "A Little Something"
+  }
+];
+
 export function Testimonials() {
   return (
     <section className="bg-cream-deep/50 px-5 py-20 md:px-8 md:py-24">
@@ -44,22 +82,19 @@ export function Testimonials() {
             Stories from our first experiences
           </h2>
           <p className="mt-4 text-base text-brown-soft">
-            We&apos;re gathering voices from our earliest events. Check back soon.
+            Little words from the people who made our experiences what they were.
           </p>
         </Reveal>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-3">
-          {[0, 1, 2].map((i) => (
-            <Reveal key={i} delay={i * 0.08}>
+          {homeTestimonials.map((review, i) => (
+            <Reveal key={review.name} delay={i * 0.08}>
               <div className="flex h-full flex-col justify-between rounded-2xl border border-beige-soft/50 bg-white/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blush-deep/50 hover:shadow-[0_12px_28px_rgba(207,118,132,0.15)]">
                 <Quote size={22} className="text-blush-soft" />
-                <div className="mt-6 flex flex-col gap-2">
-                  <div className="skeleton h-3 w-full rounded-full" />
-                  <div className="skeleton h-3 w-4/5 rounded-full" />
-                </div>
-                <div className="mt-6 flex items-center gap-3">
-                  <div className="skeleton h-9 w-9 rounded-full" />
-                  <div className="skeleton h-3 w-24 rounded-full" />
+                <blockquote className="mt-4 text-base leading-relaxed text-brown">“{review.quote}”</blockquote>
+                <div className="mt-6">
+                  <p className="font-semibold text-brown">{review.name}</p>
+                  <p className="mt-1 text-xs text-brown-soft">{review.event}</p>
                 </div>
               </div>
             </Reveal>
@@ -79,7 +114,7 @@ export function PartnerCafes() {
           Building our first café partnerships
         </h2>
         <p className="mt-4 text-base text-brown-soft">
-          Want your café featured here first? Let&apos;s talk.
+          Want to be our next café partner? Let&apos;s talk.
         </p>
       </Reveal>
 
@@ -98,14 +133,27 @@ export function PartnerCafes() {
             </span>
           </a>
         </Reveal>
-        {[0, 1, 2].map((i) => (
-          <Reveal key={i} delay={(i + 1) * 0.06}>
-            <div className="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-beige-soft bg-white/50 text-brown-soft/50">
-              <Store size={26} />
-              <span className="text-xs">Coming soon</span>
-            </div>
+        {[
+          { name: "CRAZY COFFEE LUCKNOW", href: "https://share.google/V6liUhNGoRZXCDrwc" },
+          { name: "MELTING POINT", href: "https://share.google/yeVcVlyb1MNKNX7W5" },
+        ].map((cafe, i) => (
+          <Reveal key={cafe.name} delay={(i + 1) * 0.06}>
+            <a href={cafe.href} target="_blank" rel="noopener noreferrer"
+              className="group flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl border border-beige-soft/60 bg-white/70 p-3 text-center text-brown transition-all duration-300 hover:-translate-y-1 hover:border-blush-deep/60 hover:shadow-[0_12px_28px_rgba(207,118,132,0.15)]">
+              <Store size={24} className="text-blush-deep" />
+              <span className="text-sm font-semibold leading-tight">{cafe.name}</span>
+              <span className="flex items-center gap-1 text-[11px] font-medium text-brown-soft opacity-0 transition-opacity group-hover:opacity-100">
+                View location <ExternalLink size={11} />
+              </span>
+            </a>
           </Reveal>
         ))}
+        <Reveal delay={0.18}>
+          <div className="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-beige-soft bg-white/50 text-brown-soft/50">
+            <Store size={26} />
+            <span className="text-xs">Coming soon</span>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
