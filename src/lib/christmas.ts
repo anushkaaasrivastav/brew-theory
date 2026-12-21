@@ -8,7 +8,7 @@ export const christmas = {
   venue: "Melting Point, Lucknow",
   duration: "Approximately 60 to 90 minutes",
   format: "Self-guided, drop-in experience",
-  timings: "Timings to be announced",
+  timings: "5:00 PM onwards",
   price: "₹399 per group (2–5 people)",
   groupPrice: 399,
   groupSizeMin: 2,
