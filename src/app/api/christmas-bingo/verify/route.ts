@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 export const runtime = "nodejs";
-const challenges = ["A car","Greenery","A coffee cup","Something red","A pair of shoes","A light","A chair","A menu","A handwritten sign","Something round","A reflection","A wristwatch","Something wooden","A bottle","Something yellow","A door","A group selfie","A heart made with hands","A festive decoration","A delicious treat","Two cups together","A peace sign","A wrapped gift","A smiling face"];
+const challenges = ["A car","Greenery","A coffee cup","A light","Something red","Something round","A reflection","Something wooden","A festive decoration","A heart made with hands","A delicious treat","A group selfie"];
 export async function POST(req: Request) {
  const key=process.env.GEMINI_API_KEY;
  if(!key) return NextResponse.json({error:"Photo verification is not configured yet."},{status:503});
