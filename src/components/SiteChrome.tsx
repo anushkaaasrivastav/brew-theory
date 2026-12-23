@@ -8,6 +8,6 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { AmbientLight } from "@/components/AmbientLight";
 export function SiteChrome({children}:{children:React.ReactNode}) {
  const pathname=usePathname();
- if(pathname?.replace(/\/$/,"")==="/christmas-fortune") return <>{children}</>;
+ if(["/christmas-fortune","/christmas-bingo"].includes(pathname?.replace(/\/$/,"")||"")) return <>{children}</>;
  return <><AmbientLight/><SmoothScroll/><ScrollProgress/><Navbar/><main>{children}</main><Footer/><ScrollToTop/></>;
 }
