@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/inter": "^5.2.8",
     "canvas-confetti": "^1.9.4",
     "framer-motion": "^12.42.2",
