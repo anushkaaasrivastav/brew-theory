@@ -23,6 +23,7 @@ export const metadata: Metadata = {
 export default function EventsPage() {
   return (
     <>
+      <ChristmasRecap />
       <EventsHero />
       <CaseRecap />
       <WinningTeamSection />
@@ -33,7 +34,6 @@ export default function EventsPage() {
       <EventFAQ />
       <EventClosedNotice />
       <LittleSomethingEvent />
-      <ChristmasRecap />
       <BrewRoomFeature />
       <MoreExperiences />
       <ClosingBanner />
