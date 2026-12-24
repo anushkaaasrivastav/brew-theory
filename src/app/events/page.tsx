@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { HomeFeature } from "@/components/christmas/HomeFeature";
-import { ChristmasPastSection } from "@/components/christmas/EventCardChristmas";
+import { ChristmasRecap } from "@/components/christmas/ChristmasRecap";
 import { EventsHero } from "@/components/events/EventsHero";
 import { CaseRecap } from "@/components/events/CaseRecap";
 import { WinningTeamSection } from "@/components/events/WinningTeamSection";
@@ -18,13 +17,12 @@ import { ClosingBanner } from "@/components/events/ClosingBanner";
 export const metadata: Metadata = {
   title: "Events",
   description:
-    "Christmas à la Carte: 23 December at Melting Point, Lucknow, with group passes at ₹399. Explore previous Brew Theory events, including A Little Something at Crazy Coffee, and The Brew Room.",
+    "Look back at The Brew Theory's experiences: Christmas à la Carte at Melting Point, A Little Something at Crazy Coffee, The Receipt Never Lies, and The Brew Room.",
 };
 
 export default function EventsPage() {
   return (
     <>
-      <HomeFeature />
       <EventsHero />
       <CaseRecap />
       <WinningTeamSection />
@@ -35,9 +33,9 @@ export default function EventsPage() {
       <EventFAQ />
       <EventClosedNotice />
       <LittleSomethingEvent />
+      <ChristmasRecap />
       <BrewRoomFeature />
       <MoreExperiences />
-      <ChristmasPastSection />
       <ClosingBanner />
     </>
   );

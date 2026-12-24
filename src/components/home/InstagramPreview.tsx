@@ -32,7 +32,7 @@ const posts = [
     "url": "https://www.instagram.com/p/Den4fc4klPS/"
   },
   {
-    "src": "",
+    "src": "/images/christmas-a-la-carte/menu-and-candle.jpg",
     "title": "Christmas à la Carte",
     "url": "https://www.instagram.com/reel/DhIPQAQyjwH/"
   }
@@ -69,7 +69,7 @@ export function InstagramPreview() {
                 {post.src ? (
                   <Image src={post.src} alt={post.title} fill sizes="(max-width: 640px) 33vw, 17vw" className="object-cover" />
                 ) : (
-                  <div className={`flex h-full flex-col items-center justify-center gap-2 p-3 text-center text-white ${i === 4 ? "bg-[#201713]" : "bg-[#9b2035]"}`}>
+                  <div className={`flex h-full flex-col items-center justify-center gap-2 p-3 text-center text-white bg-[#201713]`}>
                     <span className="text-[10px] uppercase tracking-widest">The Brew Theory</span>
                     <span className="font-display text-lg leading-tight md:text-2xl">{post.title}</span>
                     <ArrowUpRight size={16} />

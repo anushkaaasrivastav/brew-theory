@@ -11,7 +11,7 @@ export function UpcomingEvents() {
       <Reveal className="mx-auto max-w-2xl text-center">
         <Eyebrow>Our Events</Eyebrow>
         <h2 className="font-display text-4xl leading-[0.95] text-brown md:text-6xl">
-          Christmas plans, and our story so far
+          Our story so far
         </h2>
         <p className="mt-4 text-base text-brown-soft">
           Christmas à la Carte, The Brew Room online, and our first café mystery. Follow us on
